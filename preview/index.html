@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniWorld Workshop @ ICLR 2027 | Universal Representations for Perception, Reasoning, and World Modeling</title>
+  <meta name="description" content="UniWorld Workshop at ICLR 2027 (San Francisco, CA): Universal Representations for Perception, Reasoning, and World Modeling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M14 3.8L22.8 8.9V19.1L14 24.2L5.2 19.1V8.9L14 3.8Z' stroke='%234f46e5' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M5.6 9.1L11.4 12.5M22.4 9.1L16.6 12.5M14 23.8V17.1' stroke='%236366f1' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='14' r='2.7' fill='%230891b2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Sticky Navigation Bar with Edition Switcher -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home" aria-label="UniWorld Workshop @ ICLR 2027 Home">
+        <span class="brand-lockup">
+          <span class="brand-text">Uni<span>World</span> Workshop</span>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-venue">ICLR 2027</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-cluster" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div id="nav-cluster" class="nav-cluster">
+        <nav class="primary-links" aria-label="Primary sections">
+          <a href="#overview">Overview</a>
+          <a href="#topics">Topics</a>
+          <a href="#cfp">Call for Papers</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#speakers">Speakers</a>
+          <a href="#organizers">Organizers</a>
+        </nav>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="edition-dropdown">
+          <button class="edition-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            <span>Editions</span>
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="edition-menu" role="menu" aria-label="UniWorld Workshop Editions">
+            <p class="edition-menu-label">Workshop Series</p>
+            <a class="edition-option is-current" href="#home" role="menuitem">
+              <span class="edition-option-main">
+                <span class="edition-option-title">ICLR 2027 · San Francisco</span>
+                <span class="edition-option-sub">2nd Edition · Apr 29–30, 2027</span>
+              </span>
+              <span class="edition-badge current">Current</span>
+            </a>
+            <a class="edition-option" href="../" role="menuitem">
+              <span class="edition-option-main">
+                <span class="edition-option-title">ECCV 2026 · Malmö &nearr;</span>
+                <span class="edition-option-sub">1st Edition · 8 Talks &amp; 32 Papers</span>
+              </span>
+              <span class="edition-badge archive">Archive</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <canvas id="latent-canvas" aria-hidden="true"></canvas>
+
+      <!-- Subtle San Francisco Golden Gate Bridge architectural vector silhouette -->
+      <svg class="sf-bridge-svg" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 142 H1440" stroke="rgba(148,163,184,0.45)" stroke-width="2" />
+        <path d="M360 158 V30 H376 V158 M1064 158 V30 H1080 V158" stroke="rgba(129,140,248,0.6)" stroke-width="2.2" />
+        <path d="M0 118 Q180 132 368 34 Q720 148 1072 34 Q1260 132 1440 118" stroke="rgba(103,232,249,0.5)" stroke-width="2" />
+        <path d="M430 64 V142 M490 88 V142 M550 105 V142 M610 116 V142 M670 122 V142 M720 124 V142 M770 122 V142 M830 116 V142 M890 105 V142 M950 88 V142 M1010 64 V142" stroke="rgba(148,163,184,0.28)" stroke-width="1.2" />
+      </svg>
+
+      <div class="wrap hero-content">
+        <div class="hero-kicker-row">
+          <span class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            ICLR 2027 Workshop · April 29 or 30, 2027 · San Francisco, CA
+          </span>
+        </div>
+
+        <h1 id="hero-heading">
+          <span class="hero-title-brand">UniWorld</span>
+          <span class="gradient-title">Universal Representations</span>
+          <span class="hero-title-sub">for Perception, Reasoning, and World Modeling</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Investigating how shared representations connect perception, generation, reasoning, and embodied interaction—and what principles enable reuse across tasks, modalities, and domains.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cfp">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+            </svg>
+            Call for Papers &amp; Tracks
+          </a>
+          <a class="btn btn-glass" href="#speakers">
+            Invited Speakers
+          </a>
+        </div>
+
+        <!-- Live Milestone Timeline -->
+        <div class="hero-timeline-card" aria-label="Important workshop dates">
+          <div class="hero-timeline-head">
+            <p class="hero-timeline-label">Important Dates &amp; Milestones</p>
+            <span class="hero-timeline-note">All Deadlines 23:59 AoE</span>
+          </div>
+          <ol class="milestone-track">
+            <li class="milestone-item" data-deadline="2026-12-01T00:00:00-12:00">
+              <span class="milestone-status"><span class="milestone-dot"></span><span class="milestone-status-text">Completed</span></span>
+              <span class="milestone-date">Dec 2026</span>
+              <span class="milestone-title">Call for Papers Published</span>
+            </li>
+            <li class="milestone-item" data-deadline="2027-02-01T23:59:59-12:00">
+              <span class="milestone-status"><span class="milestone-dot"></span><span class="milestone-status-text">Upcoming</span></span>
+              <time class="milestone-date" datetime="2027-02-01">Feb 1, 2027</time>
+              <span class="milestone-title">Research &amp; Short Paper Submission</span>
+            </li>
+            <li class="milestone-item" data-deadline="2027-02-26T23:59:59-12:00">
+              <span class="milestone-status"><span class="milestone-dot"></span><span class="milestone-status-text">Upcoming</span></span>
+              <time class="milestone-date" datetime="2027-02-26">Feb 26, 2027</time>
+              <span class="milestone-title">Author Notification &amp; Public Release</span>
+            </li>
+            <li class="milestone-item" data-deadline="2027-03-12T23:59:59-12:00">
+              <span class="milestone-status"><span class="milestone-dot"></span><span class="milestone-status-text">Upcoming</span></span>
+              <time class="milestone-date" datetime="2027-03-12">Mar 12, 2027</time>
+              <span class="milestone-title">Camera-Ready, Posters &amp; Videos</span>
+            </li>
+            <li class="milestone-item" data-deadline="2027-04-14T23:59:59-12:00">
+              <span class="milestone-status"><span class="milestone-dot"></span><span class="milestone-status-text">Upcoming</span></span>
+              <time class="milestone-date" datetime="2027-04-14">Apr 14, 2027</time>
+              <span class="milestone-title">Final Program &amp; Talk Titles</span>
+            </li>
+            <li class="milestone-item" data-deadline="2027-04-30T18:00:00-07:00">
+              <span class="milestone-status"><span class="milestone-dot"></span><span class="milestone-status-text">Upcoming</span></span>
+              <time class="milestone-date" datetime="2027-04-29">Apr 29/30, 2027</time>
+              <span class="milestone-title">Full-Day Workshop @ ICLR 2027</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview & Motivation -->
+    <section id="overview">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">Motivation &amp; Scope</p>
+          <h2 class="section-title">Towards Shared Representations for General-Purpose Intelligence</h2>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-prose">
+            <p class="lead-paragraph">
+              Machine learning is rapidly shifting from task-specific systems toward general-purpose foundation models. Yet internal representations often remain fragmented across capabilities, modalities, or domains: perception models recognize, generative models synthesize, and reasoning frequently relies on language-centric abstractions.
+            </p>
+            <p>
+              <strong>UniWorld</strong> focuses on <strong>universal representation learning</strong>—learning representations that can be reused across tasks, modalities, and domains to connect perception, reasoning, generation, and interaction. Recent advances in multimodal foundation models, unified understanding and generation, 3D/4D neural scene representations, and embodied world modeling offer complementary paths toward this goal.
+            </p>
+            <p>
+              Building on our inaugural ECCV 2026 edition (which featured 8 invited talks, 8 contributed orals, and 32 accepted papers), UniWorld at <strong>ICLR 2027</strong> connects computer vision, spatial intelligence, and world modeling with the broader representation learning community—placing deeper emphasis on shared learning objectives, compositional reasoning, cross-task transfer, and rigorous evaluation of when unification helps versus when specialization remains necessary.
+            </p>
+
+            <div class="central-question-card">
+              <p class="central-question-label">Central Workshop Question</p>
+              <p class="central-question-text">
+                “How can we learn universal representations that connect perception, generation, reasoning, and interaction, and what evidence demonstrates their reuse across tasks, modalities, and domains?”
+              </p>
+            </div>
+
+            <div class="pillars-grid" aria-label="Four unified capabilities">
+              <article class="pillar-card">
+                <div class="pillar-top">
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
+                  </span>
+                  <h3>Multimodal Perception</h3>
+                </div>
+                <p>Self-supervised and multimodal encoders extracting grounded structure from diverse sensory streams.</p>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-top">
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                  </span>
+                  <h3>Compositional Reasoning</h3>
+                </div>
+                <p>Structured abstractions supporting spatial, temporal, and algorithmic reasoning beyond text tokens.</p>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-top">
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+                  </span>
+                  <h3>Unified Generation</h3>
+                </div>
+                <p>Synergizing visual synthesis, predictive world simulation, and discriminative understanding.</p>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-top">
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+                  </span>
+                  <h3>World &amp; Agent Interaction</h3>
+                </div>
+                <p>3D/4D physical representations empowering embodied planning, control, and human-agent collaboration.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Sticky Sidebar Facts & Countdown -->
+          <aside class="overview-sidebar" aria-label="Workshop quick facts">
+            <div class="info-panel">
+              <div class="info-panel-head">
+                <h3>Workshop at a Glance</h3>
+                <span class="format-pill">In-Person · Full Day</span>
+              </div>
+
+              <ul class="facts-list">
+                <li>
+                  <span class="facts-label">Venue</span>
+                  <span class="facts-value">Moscone Center · San Francisco, CA</span>
+                </li>
+                <li>
+                  <span class="facts-label">Workshop Date</span>
+                  <span class="facts-value">April 29 or 30, 2027 (Room TBA)</span>
+                </li>
+                <li>
+                  <span class="facts-label">Submission</span>
+                  <span class="facts-value">Feb 1, 2027 (23:59 AoE)</span>
+                </li>
+                <li>
+                  <span class="facts-label">Notification</span>
+                  <span class="facts-value">Feb 26, 2027 (23:59 AoE)</span>
+                </li>
+                <li>
+                  <span class="facts-label">Tracks</span>
+                  <span class="facts-value">Research (8p) &amp; Short/Position (4p)</span>
+                </li>
+                <li>
+                  <span class="facts-label">Archival Policy</span>
+                  <span class="facts-value">Non-archival (OpenReview)</span>
+                </li>
+                <li>
+                  <span class="facts-label">Contact</span>
+                  <span class="facts-value"><a href="mailto:uniworld.ai@gmail.com">uniworld.ai@gmail.com</a></span>
+                </li>
+              </ul>
+
+              <div class="countdown-box">
+                <p class="countdown-caption" data-countdown-caption>Countdown to Paper Submission</p>
+                <p class="countdown-digits" data-countdown-digits>Loading...</p>
+                <p class="countdown-sub" data-countdown-sub>Deadline: Feb 1, 2027 · 23:59 AoE</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topics Covered & Discussion Questions -->
+    <section id="topics">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">Research Themes</p>
+          <h2 class="section-title">Topics Covered</h2>
+          <p class="section-desc">
+            We invite contributions connecting self-supervised learning, multimodal modeling, generative learning, 3D/4D spatial intelligence, and reinforcement/embodied learning through the lens of the representation itself.
+          </p>
+        </div>
+
+        <div class="topics-bento">
+          <article class="topic-card">
+            <span class="topic-num">TOPIC 01</span>
+            <h3>Scalable Foundation Representations</h3>
+            <p>Representation learning architectures, pre-training principles, and scaling behavior for general-purpose foundation models.</p>
+          </article>
+
+          <article class="topic-card">
+            <span class="topic-num">TOPIC 02</span>
+            <h3>Structured &amp; Compositional Multimodality</h3>
+            <p>Multimodal learning across vision, language, audio, and action for structured, grounded, and compositional scene understanding.</p>
+          </article>
+
+          <article class="topic-card">
+            <span class="topic-num">TOPIC 03</span>
+            <h3>Unified Understanding &amp; Generation</h3>
+            <p>Joint learning paradigms, shared tokenizers/latents, and objectives reconciling recognition with visual synthesis.</p>
+          </article>
+
+          <article class="topic-card">
+            <span class="topic-num">TOPIC 04</span>
+            <h3>Universal 3D/4D &amp; Scene Modeling</h3>
+            <p>Neural scene representations, geometric priors, and spatial-temporal state abstractions from visual observations.</p>
+          </article>
+
+          <article class="topic-card">
+            <span class="topic-num">TOPIC 05</span>
+            <h3>World Modeling &amp; Embodied Interaction</h3>
+            <p>Action-conditioned world models, physics-informed digital twins, embodied decision-making, and interactive AI agents.</p>
+          </article>
+
+          <article class="topic-card">
+            <span class="topic-num">TOPIC 06</span>
+            <h3>Transfer, Continual Learning &amp; Robustness</h3>
+            <p>Cross-domain generalization, continual adaptation, mitigating task interference, and maintaining transfer under shift.</p>
+          </article>
+
+          <article class="topic-card topic-wide">
+            <span class="topic-num">TOPIC 07</span>
+            <h3>Evaluation, Failure Modes &amp; Emerging Directions in Unification</h3>
+            <p>Benchmarks and diagnostic tests demonstrating genuine representation reuse, analyses of negative results or failures of unification, and principled explanations of when specialization remains necessary.</p>
+          </article>
+
+          <!-- Optional Discussion Outcome & Guiding Questions (uncomment if discussion session is confirmed)
+          <article class="topic-card">
+            <span class="topic-num">OUTCOME</span>
+            <h3>Community Synthesis Report</h3>
+            <p>Structured breakout groups with speakers and authors will compile concrete transfer tests and open problems for post-workshop publication.</p>
+          </article>
+          -->
+        </div>
+
+        <!--
+        <div class="discussion-banner">
+          <div class="discussion-banner-head">
+            <h3>Guiding Questions for Invited Talks &amp; Panel Discussion</h3>
+            <span>Interactive Discussion Session · 16:00–17:00</span>
+          </div>
+          <div class="discussion-questions">
+            <div class="dq-item">
+              <strong>1. Shared vs. Specialized Structure</strong>
+              <p>What information should a universal representation retain across tasks and modalities, and which components should remain specialized?</p>
+            </div>
+            <div class="dq-item">
+              <strong>2. Competing Learning Objectives</strong>
+              <p>How can reconstruction, predictive, contrastive, and RL objectives promote complementary capabilities while reducing task interference?</p>
+            </div>
+            <div class="dq-item">
+              <strong>3. Evidence of Representation Reuse</strong>
+              <p>How should we assess representation reuse, compositionality, and out-of-distribution transfer beyond isolated benchmark scores?</p>
+            </div>
+          </div>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <!-- Call for Papers -->
+    <section id="cfp">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">Submissions &amp; Review Plan</p>
+          <h2 class="section-title">Call for Papers</h2>
+          <p class="section-desc">
+            All submissions use the standard ICLR LaTeX format and are handled via OpenReview. Both tracks are <strong>non-archival</strong> and receive equal consideration for poster and contributed oral presentations.
+          </p>
+        </div>
+
+        <div class="tracks-grid">
+          <article class="track-card">
+            <div class="track-top">
+              <span class="track-tag">Track 1 · Full Length</span>
+              <span class="track-pages">Up to 8 Pages</span>
+            </div>
+            <h3>Research Papers</h3>
+            <p>
+              Original and ongoing technical contributions addressing universal representation learning through shared architecture, learning objectives, cross-task transfer, world modeling, or rigorous evaluation.
+            </p>
+            <ul class="check-list">
+              <li>Up to <strong>8 pages</strong> of main content (excluding references and appendices) in ICLR format.</li>
+              <li>Non-archival: ongoing work is prioritized; already published work should present a substantive new analysis or result.</li>
+              <li>Eligible for poster presentation and contributed oral slots (7m talk + 3m Q&amp;A).</li>
+            </ul>
+          </article>
+
+          <article class="track-card track-short">
+            <div class="track-top">
+              <span class="track-tag">Track 2 · Concise &amp; Position</span>
+              <span class="track-pages">Up to 4 Pages</span>
+            </div>
+            <h3>Short &amp; Position Papers</h3>
+            <p>
+              Designed to lower barriers to participation and stimulate sharp scientific debate—ideal for early ideas, focused empirical analyses, self-contained experiments, or informative negative results.
+            </p>
+            <ul class="check-list">
+              <li>Up to <strong>4 pages</strong> of main content (excluding references and appendices) in ICLR format.</li>
+              <li>Explicitly welcomes clear hypotheses and informative evidence, including <strong>failures of unification</strong>.</li>
+              <li>Assessed relative to scope with the <strong>same opportunities</strong> for poster and oral selection.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="policy-strip">
+          <article class="policy-card">
+            <h4>Double-Blind Peer Review</h4>
+            <p>Each submission receives at least two human reviews evaluating relevance to universal representations, originality, technical soundness, and potential to spark workshop discussion.</p>
+          </article>
+          <article class="policy-card">
+            <h4>Authorship &amp; Open Access</h4>
+            <p>Papers must be primarily human-authored with AI assistance disclosed per ICLR policy. Accepted papers, posters, slides, and proxy/prerecorded accommodations for visa constraints will be supported.</p>
+          </article>
+        </div>
+
+        <div class="dates-panel">
+          <div class="dates-panel-header">
+            <h3>Complete Submission &amp; Workshop Timeline</h3>
+            <span>All dated deadlines are 23:59 Anywhere on Earth (AoE)</span>
+          </div>
+          <ul class="dates-list">
+            <li>
+              <span class="dates-when">December 2026</span>
+              <span class="dates-what">Publish Call for Papers and open OpenReview submissions</span>
+            </li>
+            <li class="highlight-row">
+              <span class="dates-when">February 1, 2027</span>
+              <span class="dates-what"><strong>Submission Deadline</strong> for both Research Papers (8 pages) and Short/Position Papers (4 pages)</span>
+            </li>
+            <li>
+              <span class="dates-when">February 5–19, 2027</span>
+              <span class="dates-what">Double-blind peer reviewing and reviewer discussion</span>
+            </li>
+            <li class="highlight-row">
+              <span class="dates-when">February 26, 2027</span>
+              <span class="dates-what"><strong>Author Notification</strong>; accepted papers made public on OpenReview and imported into iclr.cc</span>
+            </li>
+            <li>
+              <span class="dates-when">March 12, 2027</span>
+              <span class="dates-what">Collect revised camera-ready versions, posters, and optional presentation videos</span>
+            </li>
+            <li>
+              <span class="dates-when">March 26, 2027</span>
+              <span class="dates-what">Publish confirmed workshop opening and closing times</span>
+            </li>
+            <li>
+              <span class="dates-when">April 14, 2027</span>
+              <span class="dates-what">Finalize full workshop program, oral lineup, and invited talk titles</span>
+            </li>
+            <li class="highlight-row">
+              <span class="dates-when">April 29 or 30, 2027</span>
+              <span class="dates-what"><strong>UniWorld Full-Day In-Person Workshop @ ICLR 2027</strong> (San Francisco, CA; allocated day TBC)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentative Program -->
+    <section id="schedule">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">Full-Day Tentative Program</p>
+          <h2 class="section-title">Workshop Schedule</h2>
+        </div>
+
+        <div class="schedule-toolbar">
+          <div class="schedule-stats">
+            <span class="stat-chip">6 Invited Talks</span>
+            <span class="stat-chip">6 Contributed Orals</span>
+            <span class="stat-chip">2 Poster Sessions</span>
+            <span class="stat-chip">Awards &amp; Closing</span>
+            <!-- <span class="stat-chip">Group Discussion &amp; Awards</span> -->
+          </div>
+
+          <div class="schedule-filters" role="tablist" aria-label="Filter schedule by session type">
+            <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="keynote">Invited Talks</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="contributed">Orals &amp; Posters</button>
+            <!-- <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="discussion">Discussion</button> -->
+          </div>
+        </div>
+
+        <div class="schedule-card" role="region" aria-label="Tentative workshop schedule">
+          <div class="schedule-row" data-category="opening">
+            <span class="schedule-time">08:45 – 09:00</span>
+            <span class="session-badge discussion">Opening</span>
+            <div class="schedule-detail">
+              <strong>Opening Remarks: Scope and Core Research Questions</strong>
+              <span>Organizing committee welcome &amp; workshop overview</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="keynote">
+            <span class="schedule-time">09:00 – 10:00</span>
+            <span class="session-badge keynote">Invited Talks 1–2</span>
+            <div class="schedule-detail">
+              <strong>Session I: Universal and Multimodal Representations</strong>
+              <span>Two 30-minute invited keynotes (25 min talk + 5 min Q&amp;A each)</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="break">
+            <span class="schedule-time">10:00 – 10:20</span>
+            <span class="session-badge break">Break</span>
+            <div class="schedule-detail">
+              <strong>Morning Coffee Break</strong>
+              <span>Refreshments &amp; poster setup</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="keynote">
+            <span class="schedule-time">10:20 – 10:50</span>
+            <span class="session-badge keynote">Invited Talk 3</span>
+            <div class="schedule-detail">
+              <strong>Session II: Unified Understanding and Generation</strong>
+              <span>30-minute invited keynote (25 min talk + 5 min Q&amp;A)</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="contributed">
+            <span class="schedule-time">10:50 – 11:20</span>
+            <span class="session-badge oral">Contributed Orals</span>
+            <div class="schedule-detail">
+              <strong>Contributed Oral Presentations 1–3</strong>
+              <span>Three spotlighted research/short papers (7 min presentation + 3 min Q&amp;A each)</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="contributed">
+            <span class="schedule-time">11:20 – 12:00</span>
+            <span class="session-badge poster">Poster Session 1</span>
+            <div class="schedule-detail">
+              <strong>Morning Poster Session</strong>
+              <span>Interactive poster presentations from accepted research and short papers</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="break">
+            <span class="schedule-time">12:00 – 13:00</span>
+            <span class="session-badge break">Lunch</span>
+            <div class="schedule-detail">
+              <strong>Lunch Break and Informal Exchange</strong>
+              <span>Networking across vision, multimodal, robotics, and ML communities</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="keynote">
+            <span class="schedule-time">13:00 – 14:00</span>
+            <span class="session-badge keynote">Invited Talks 4–5</span>
+            <div class="schedule-detail">
+              <strong>Session III: Spatial and Temporal Representations</strong>
+              <span>Two 30-minute invited keynotes on 3D/4D perception, neural scenes &amp; world models</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="contributed">
+            <span class="schedule-time">14:00 – 14:30</span>
+            <span class="session-badge oral">Contributed Orals</span>
+            <div class="schedule-detail">
+              <strong>Contributed Oral Presentations 4–6</strong>
+              <span>Three spotlighted research/short papers (7 min presentation + 3 min Q&amp;A each)</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="break">
+            <span class="schedule-time">14:30 – 14:50</span>
+            <span class="session-badge break">Break</span>
+            <div class="schedule-detail">
+              <strong>Afternoon Coffee Break</strong>
+              <span>Refreshments &amp; afternoon poster transition</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="keynote">
+            <span class="schedule-time">14:50 – 15:20</span>
+            <span class="session-badge keynote">Invited Talk 6</span>
+            <div class="schedule-detail">
+              <strong>Session IV: Generalization and Representation Reuse</strong>
+              <span>30-minute invited keynote on transfer, adaptation, and robustness</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="contributed">
+            <span class="schedule-time">15:20 – 16:00</span>
+            <span class="session-badge poster">Poster Session 2</span>
+            <div class="schedule-detail">
+              <strong>Afternoon Poster Session</strong>
+              <span>Interactive poster presentations from accepted research and short papers</span>
+            </div>
+          </div>
+
+          <!-- Optional Discussion Session (uncomment if confirmed, and switch Closing back to 16:30–17:00)
+          <div class="schedule-row" data-category="discussion">
+            <span class="schedule-time">16:00 – 16:30</span>
+            <span class="session-badge discussion">Discussion</span>
+            <div class="schedule-detail">
+              <strong>Structured Discussion: Shared Representations, Specialized Components &amp; Open Problems</strong>
+              <span>Breakout groups bringing together invited speakers, authors, and attendees to define concrete tests of transfer</span>
+            </div>
+          </div>
+
+          <div class="schedule-row" data-category="discussion">
+            <span class="schedule-time">16:30 – 17:00</span>
+            <span class="session-badge discussion">Closing &amp; Awards</span>
+            <div class="schedule-detail">
+              <strong>Discussion Synthesis, Best Paper Awards &amp; Closing Remarks</strong>
+              <span>Group readouts on unresolved problems, award announcements, and synthesis roadmap</span>
+            </div>
+          </div>
+          -->
+
+          <div class="schedule-row" data-category="closing">
+            <span class="schedule-time">16:00 – 16:20</span>
+            <span class="session-badge discussion">Closing &amp; Awards</span>
+            <div class="schedule-detail">
+              <strong>Best Paper Awards &amp; Closing Remarks</strong>
+              <span>Award announcements and closing remarks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Invited Speakers -->
+    <section id="speakers">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">Keynote Talks</p>
+          <h2 class="section-title">Invited Speakers</h2>
+        </div>
+
+        <div class="speakers-grid">
+          <!-- 1. Judy Hoffman -->
+          <article class="profile-card">
+            <div class="profile-top">
+              <img class="profile-avatar" src="../imgs/people/judy_hoffman.jpg" alt="Judy Hoffman" loading="lazy" />
+              <div class="profile-identity">
+                <h3 class="profile-name">
+                  <a href="https://jhoffman.github.io/" target="_blank" rel="noopener noreferrer">
+                    Judy Hoffman <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                </h3>
+                <p class="profile-role">Associate Professor &amp; Director of CML</p>
+                <p class="profile-affil">University of California, Irvine</p>
+              </div>
+            </div>
+            <div class="profile-tags">
+              <span class="tag-chip">Domain Adaptation</span>
+              <span class="tag-chip">Transfer Learning</span>
+              <span class="tag-chip">Robustness &amp; Fairness</span>
+            </div>
+            <p class="profile-bio">
+              Associate Professor of Computer Science in the Donald Bren School of ICS and Director of the Center for Machine Learning at UC Irvine (and Adjunct Associate Professor at Georgia Tech). She earned her PhD at UC Berkeley and served as Program Chair of CVPR 2023; her research builds robust, reliable, and adaptable visual learning systems under distribution shift.
+            </p>
+            <div class="profile-footer">
+              <a class="homepage-link" href="https://jhoffman.github.io/" target="_blank" rel="noopener noreferrer">Homepage &nearr;</a>
+              <span class="talk-tba">Talk Title: TBA</span>
+            </div>
+          </article>
+
+          <!-- 2. Angjoo Kanazawa -->
+          <article class="profile-card">
+            <div class="profile-top">
+              <img class="profile-avatar" src="../imgs/people/angjoo_kanazawa.jpg" alt="Angjoo Kanazawa" loading="lazy" />
+              <div class="profile-identity">
+                <h3 class="profile-name">
+                  <a href="https://people.eecs.berkeley.edu/~kanazawa/" target="_blank" rel="noopener noreferrer">
+                    Angjoo Kanazawa <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                </h3>
+                <p class="profile-role">Associate Professor of EECS · Amazon Scholar</p>
+                <p class="profile-affil">UC Berkeley (BAIR / KAIR Lab)</p>
+              </div>
+            </div>
+            <div class="profile-tags">
+              <span class="tag-chip">3D/4D Perception</span>
+              <span class="tag-chip">Spatial-Temporal Learning</span>
+              <span class="tag-chip">Neural Reconstruction</span>
+            </div>
+            <p class="profile-bio">
+              Associate Professor in EECS at UC Berkeley leading the Kanazawa AI Research (KAIR) group under BAIR, and an Amazon Scholar in Frontier AI &amp; Robotics. Her research learns spatial and temporal representations of the dynamic 3D/4D world and humans from everyday visual observations, connecting perception, reconstruction (Nerfstudio, gsplat), and interaction.
+            </p>
+            <div class="profile-footer">
+              <a class="homepage-link" href="https://people.eecs.berkeley.edu/~kanazawa/" target="_blank" rel="noopener noreferrer">Homepage &nearr;</a>
+              <span class="talk-tba">Talk Title: TBA</span>
+            </div>
+          </article>
+
+          <!-- 3. Yong Jae Lee -->
+          <article class="profile-card">
+            <div class="profile-top">
+              <img class="profile-avatar" src="../imgs/people/yong_jae_lee.jpg" alt="Yong Jae Lee" loading="lazy" />
+              <div class="profile-identity">
+                <h3 class="profile-name">
+                  <a href="https://pages.cs.wisc.edu/~yongjaelee/" target="_blank" rel="noopener noreferrer">
+                    Yong Jae Lee <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                </h3>
+                <p class="profile-role">Susan Beth Horwitz Professor · Principal Scientist</p>
+                <p class="profile-affil">UW–Madison &amp; Adobe Research</p>
+              </div>
+            </div>
+            <div class="profile-tags">
+              <span class="tag-chip">Multimodal Models (LLaVA)</span>
+              <span class="tag-chip">Minimal Supervision</span>
+              <span class="tag-chip">Visual Understanding</span>
+            </div>
+            <p class="profile-bio">
+              Susan Beth Horwitz Full Professor of Computer Sciences leading the Wisconsin AI and Vision Lab (WAIV) at UW–Madison and Principal Research Scientist at Adobe Research in the SF Bay Area. His work pioneers visual and multimodal learning with minimal supervision, including co-creating the widely adopted LLaVA family of large vision-language models.
+            </p>
+            <div class="profile-footer">
+              <a class="homepage-link" href="https://pages.cs.wisc.edu/~yongjaelee/" target="_blank" rel="noopener noreferrer">Homepage &nearr;</a>
+              <span class="talk-tba">Talk Title: TBA</span>
+            </div>
+          </article>
+
+          <!-- 4. Shenlong Wang -->
+          <article class="profile-card">
+            <div class="profile-top">
+              <img class="profile-avatar" src="../imgs/people/shenlong_wang.jpg" alt="Shenlong Wang" loading="lazy" />
+              <div class="profile-identity">
+                <h3 class="profile-name">
+                  <a href="https://shenlong.web.illinois.edu/" target="_blank" rel="noopener noreferrer">
+                    Shenlong Wang <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                </h3>
+                <p class="profile-role">Assistant Professor of Computer Science</p>
+                <p class="profile-affil">University of Illinois Urbana-Champaign</p>
+              </div>
+            </div>
+            <div class="profile-tags">
+              <span class="tag-chip">3D Vision &amp; Robotics</span>
+              <span class="tag-chip">Physics-Informed Digital Twins</span>
+              <span class="tag-chip">Spatial Simulation</span>
+            </div>
+            <p class="profile-bio">
+              Assistant Professor in the Siebel School of Computing and Data Science at UIUC, affiliated with Illinois Robotics and the Center for Immersive Computing (previously Research Scientist at Uber ATG after his PhD at Toronto). His research unites 3D vision and robotics through spatial representations and physics-informed digital twins for perception, reasoning, and simulation.
+            </p>
+            <div class="profile-footer">
+              <a class="homepage-link" href="https://shenlong.web.illinois.edu/" target="_blank" rel="noopener noreferrer">Homepage &nearr;</a>
+              <span class="talk-tba">Talk Title: TBA</span>
+            </div>
+          </article>
+
+          <!-- 5. Xin (Eric) Wang -->
+          <article class="profile-card">
+            <div class="profile-top">
+              <img class="profile-avatar" src="../imgs/people/xin_eric_wang.jpg" alt="Xin (Eric) Wang" loading="lazy" />
+              <div class="profile-identity">
+                <h3 class="profile-name">
+                  <a href="https://eric-xw.github.io/" target="_blank" rel="noopener noreferrer">
+                    Xin (Eric) Wang <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                </h3>
+                <p class="profile-role">Assistant Professor &amp; CRML Director · Head of Research</p>
+                <p class="profile-affil">UC Santa Barbara &amp; Simular</p>
+              </div>
+            </div>
+            <div class="profile-tags">
+              <span class="tag-chip">Multimodal AI Agents</span>
+              <span class="tag-chip">Grounded Reasoning</span>
+              <span class="tag-chip">Human–Agent Collaboration</span>
+            </div>
+            <p class="profile-bio">
+              Assistant Professor of Computer Science at UC Santa Barbara, Director of the UCSB Center for Responsible Machine Learning, Co-Director of the UCSB AI Group, and Head of Research at Simular. Spanning CV, NLP, and ML, his research develops multimodal AI agents capable of perception, reasoning, real-world computer/environment interaction, and human collaboration.
+            </p>
+            <div class="profile-footer">
+              <a class="homepage-link" href="https://eric-xw.github.io/" target="_blank" rel="noopener noreferrer">Homepage &nearr;</a>
+              <span class="talk-tba">Talk Title: TBA</span>
+            </div>
+          </article>
+
+          <!-- 6. Gordon Wetzstein -->
+          <article class="profile-card">
+            <div class="profile-top">
+              <img class="profile-avatar" src="../imgs/people/gordon_wetzstein.jpg" alt="Gordon Wetzstein" loading="lazy" />
+              <div class="profile-identity">
+                <h3 class="profile-name">
+                  <a href="https://stanford.edu/~gordonwz/" target="_blank" rel="noopener noreferrer">
+                    Gordon Wetzstein <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                </h3>
+                <p class="profile-role">Associate Professor of EE &amp; CS · Lab Director</p>
+                <p class="profile-affil">Stanford University</p>
+              </div>
+            </div>
+            <div class="profile-tags">
+              <span class="tag-chip">Generative 3D/4D Models</span>
+              <span class="tag-chip">Neural Scene Representations</span>
+              <span class="tag-chip">Computational Imaging</span>
+            </div>
+            <p class="profile-bio">
+              Associate Professor of Electrical Engineering and, by courtesy, Computer Science at Stanford University, where he directs the Stanford Physical and Spatial Intelligence Lab and serves as Faculty Director of SCIEN. His research connects generative visual modeling, neural 3D/4D scene representations, and physical/computational imaging systems.
+            </p>
+            <div class="profile-footer">
+              <a class="homepage-link" href="https://stanford.edu/~gordonwz/" target="_blank" rel="noopener noreferrer">Homepage &nearr;</a>
+              <span class="talk-tba">Talk Title: TBA</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organizers -->
+    <section id="organizers">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">Workshop Committee</p>
+          <h2 class="section-title">Organizers</h2>
+        </div>
+
+        <div class="organizers-grid">
+          <!-- 1. Chen Tang -->
+          <article class="profile-card organizer-card">
+            <a class="organizer-avatar-link" href="https://www.chentang.cc/" target="_blank" rel="noopener noreferrer" aria-label="Chen Tang homepage">
+              <img class="profile-avatar" src="../imgs/people/chen_tang.jpg" alt="Chen Tang" loading="lazy" />
+            </a>
+            <div class="profile-identity">
+              <h3 class="profile-name">
+                <a href="https://www.chentang.cc/" target="_blank" rel="noopener noreferrer">
+                  Chen Tang <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </h3>
+              <p class="profile-role">PhD Student, MMLab</p>
+              <p class="profile-affil">The Chinese University of Hong Kong</p>
+            </div>
+          </article>
+
+          <!-- 2. Wei-Hong Li -->
+          <article class="profile-card organizer-card">
+            <a class="organizer-avatar-link" href="https://weihongli-ac.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Wei-Hong Li homepage">
+              <img class="profile-avatar" src="../imgs/people/weihong_li.jpg" alt="Wei-Hong Li" loading="lazy" />
+            </a>
+            <div class="profile-identity">
+              <h3 class="profile-name">
+                <a href="https://weihongli-ac.github.io/" target="_blank" rel="noopener noreferrer">
+                  Wei-Hong Li <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </h3>
+              <p class="profile-role">Assistant Professor · ELLIS Member</p>
+              <p class="profile-affil">University of Bristol</p>
+            </div>
+          </article>
+
+          <!-- 3. Jacob Chalk -->
+          <article class="profile-card organizer-card">
+            <a class="organizer-avatar-link" href="https://jacobchalk.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Jacob Chalk homepage">
+              <img class="profile-avatar" src="../imgs/people/jacob_chalk.jpg" alt="Jacob Chalk" loading="lazy" />
+            </a>
+            <div class="profile-identity">
+              <h3 class="profile-name">
+                <a href="https://jacobchalk.github.io/" target="_blank" rel="noopener noreferrer">
+                  Jacob Chalk <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </h3>
+              <p class="profile-role">Senior Research Associate</p>
+              <p class="profile-affil">University of Bristol</p>
+            </div>
+          </article>
+
+          <!-- 4. Aishwarya Agrawal -->
+          <article class="profile-card organizer-card">
+            <a class="organizer-avatar-link" href="https://www.iro.umontreal.ca/~agrawal/" target="_blank" rel="noopener noreferrer" aria-label="Aishwarya Agrawal homepage">
+              <img class="profile-avatar" src="../imgs/people/aishwarya_agrawal.jpg" alt="Aishwarya Agrawal" loading="lazy" />
+            </a>
+            <div class="profile-identity">
+              <h3 class="profile-name">
+                <a href="https://www.iro.umontreal.ca/~agrawal/" target="_blank" rel="noopener noreferrer">
+                  Aishwarya Agrawal <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </h3>
+              <p class="profile-role">Assistant Professor</p>
+              <p class="profile-affil">Mila / Université de Montréal</p>
+            </div>
+          </article>
+
+          <!-- 5. Yutong Bai -->
+          <article class="profile-card organizer-card">
+            <a class="organizer-avatar-link" href="https://yutongbai.com/" target="_blank" rel="noopener noreferrer" aria-label="Yutong Bai homepage">
+              <img class="profile-avatar" src="../imgs/people/yutong_bai.jpg" alt="Yutong Bai" loading="lazy" />
+            </a>
+            <div class="profile-identity">
+              <h3 class="profile-name">
+                <a href="https://yutongbai.com/" target="_blank" rel="noopener noreferrer">
+                  Yutong Bai <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </h3>
+              <p class="profile-role">Postdoctoral Researcher (BAIR)</p>
+              <p class="profile-affil">UC Berkeley</p>
+            </div>
+          </article>
+
+          <!-- 6. Dima Damen -->
+          <article class="profile-card organizer-card">
+            <a class="organizer-avatar-link" href="https://dimadamen.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Dima Damen homepage">
+              <img class="profile-avatar" src="../imgs/people/dima_damen.jpg" alt="Dima Damen" loading="lazy" />
+            </a>
+            <div class="profile-identity">
+              <h3 class="profile-name">
+                <a href="https://dimadamen.github.io/" target="_blank" rel="noopener noreferrer">
+                  Dima Damen <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </h3>
+              <p class="profile-role">Professor</p>
+              <p class="profile-affil">University of Bristol &amp; Google DeepMind</p>
+            </div>
+          </article>
+
+          <!-- 7. Wanli Ouyang -->
+          <article class="profile-card organizer-card">
+            <a class="organizer-avatar-link" href="https://wlouyang.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Wanli Ouyang homepage">
+              <img class="profile-avatar" src="../imgs/people/wanli_ouyang.jpg" alt="Wanli Ouyang" loading="lazy" />
+            </a>
+            <div class="profile-identity">
+              <h3 class="profile-name">
+                <a href="https://wlouyang.github.io/" target="_blank" rel="noopener noreferrer">
+                  Wanli Ouyang <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </h3>
+              <p class="profile-role">Professor, MMLab</p>
+              <p class="profile-affil">The Chinese University of Hong Kong</p>
+            </div>
+          </article>
+
+          <!-- 8. Xiangyu Yue -->
+          <article class="profile-card organizer-card">
+            <a class="organizer-avatar-link" href="https://xyue.io/" target="_blank" rel="noopener noreferrer" aria-label="Xiangyu Yue homepage">
+              <img class="profile-avatar" src="../imgs/people/xiangyu_yue.jpg" alt="Xiangyu Yue" loading="lazy" />
+            </a>
+            <div class="profile-identity">
+              <h3 class="profile-name">
+                <a href="https://xyue.io/" target="_blank" rel="noopener noreferrer">
+                  Xiangyu Yue <span class="ext-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </h3>
+              <p class="profile-role">Assistant Professor, MMLab</p>
+              <p class="profile-affil">The Chinese University of Hong Kong</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-compact">
+      <p class="footer-title">
+        <strong>UniWorld @ ICLR 2027</strong> · Universal Representations for Perception, Reasoning, and World Modeling
+      </p>
+      <p class="footer-meta">
+        <span>Contact: <a href="mailto:uniworld.ai@gmail.com">uniworld.ai@gmail.com</a></span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener noreferrer">ICLR 2027 &nearr;</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
